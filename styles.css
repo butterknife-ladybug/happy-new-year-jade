@@ -1,0 +1,428 @@
+:root{
+  /* tweak these whenever */
+  --teal: #4fa9b4;
+  --pink: #e9a6b7;
+
+  --text: rgba(255,255,255,0.92);
+  --radius: 10px;
+  --card-w: min(860px, 92vw);
+}
+
+*{ box-sizing: border-box; }
+html, body{ height: 100%; margin: 0; }
+
+body{
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background: #f3f3f3;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.wrap{ width: 100%; display: grid; place-items: center; }
+
+.card{
+  width: var(--card-w);
+  border-radius: var(--radius);
+  overflow: hidden;            /* makes banner + hero share rounded corners */
+  background: white;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+}
+
+.banner{
+  background: var(--teal);
+  padding: 18px 22px;
+  text-align: center;
+}
+
+.banner h1{
+  margin: 0;
+  font-size: clamp(22px, 3.2vw, 44px);
+  font-weight: 800;
+  letter-spacing: 0.2px;
+  color: var(--text);
+}
+
+.hero{
+  /* the pink section */
+  min-height: clamp(240px, 42vh, 520px);
+  background: var(--pink);
+  position: relative;
+
+  display: grid;
+  place-items: center;
+  padding: 28px;
+
+  /* soft "fabric" feel */
+  background-image:
+    radial-gradient(rgba(255,255,255,0.10) 1px, transparent 1px);
+  background-size: 6px 6px;
+}
+
+.hero{
+  position: relative;
+  overflow: hidden;
+}
+
+.pattern{
+  position: absolute;
+  inset: 0;
+  background-image: url("./assets/kitty.png");
+  background-repeat: repeat;
+  background-size: 90px auto;   /* tweak this!!!!!! */
+  transform: rotate(0deg);
+  opacity: 0.10;                 /* tweak this!!!!! */
+  pointer-events: none;
+}
+
+/* button stays above the pattern */
+.cta{
+  position: relative;
+  z-index: 1;
+}
+
+/* button */
+.cta{
+  background: var(--teal);
+  color: var(--text);
+  border: none;
+  border-radius: 999px;
+  padding: 14px 28px;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.18);
+}
+
+.cta{
+  background: var(--teal);
+  color: var(--text);
+  border: none;
+  border-radius: 999px;
+  padding: 14px 28px;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+
+  box-shadow: 0 10px 20px rgba(0,0,0,0.18);
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+
+.cta:active{
+  transform: translateY(2px);
+  box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+}
+
+.content{
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 18px;
+  place-items: center;
+  text-align: center;
+}
+
+.message{
+  margin: 0;
+  font-size: clamp(18px, 2.8vw, 26px);
+  font-weight: 600;
+  color: #333;
+}
+
+.message{
+  margin: 0;
+  font-size: clamp(18px, 2.8vw, 26px);
+  font-weight: 600;
+  color: #333;
+
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 250ms ease, transform 250ms ease;
+}
+
+.message.is-changing{
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+.card{
+  animation: settle 500ms ease-out both;
+}
+
+@keyframes settle{
+  from{
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to{
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.stage{
+  position: relative;
+  width: 100%;
+  display: grid;
+  place-items: center;
+}
+
+.screen{
+  position: absolute;
+  inset: 0;
+  display: grid;
+  gap: 18px;
+  place-items: center;
+  text-align: center;
+  padding: 28px;
+
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+
+  transition: opacity 300ms ease, transform 300ms ease;
+}
+
+/* Default: show Page 1 */
+.stage:not(.show-page-2) .screen--1{
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+/* When toggled: show Page 2 */
+.stage.show-page-2 .screen--2{
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.title2{
+  margin: 0;
+  font-size: clamp(22px, 3vw, 34px);
+  font-weight: 800;
+  color: #333;
+}
+
+.text2{
+  margin: 0;
+  font-size: clamp(16px, 2.4vw, 22px);
+  color: #333;
+  line-height: 1.35;
+}
+
+/* optional: make back button feel slightly different */
+.cta--secondary{
+  background: rgba(255,255,255,0.55);
+  color: #123;
+  border: 1px solid rgba(0,0,0,0.10);
+}
+
+.hero{
+  position: relative;
+  overflow: hidden;
+  min-height: clamp(240px, 42vh, 520px);
+  display: grid;
+  place-items: center;
+  padding: 0; /* optional */
+}
+
+.stage{
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.screen{
+  position: absolute;
+  inset: 0;
+
+  display: grid;
+  gap: 18px;
+  place-items: center;
+  text-align: center;
+  padding: 28px;
+
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: opacity 300ms ease, transform 300ms ease;
+}
+
+/* default show page 1 */
+.stage:not(.show-page-2) .screen--1{
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+/* show page 2 */
+.stage.show-page-2 .screen--2{
+  opacity: 1;
+  transform: translateY(0);
+  .stage.show-page-2 .screen--2{
+  pointer-events: auto;
+}
+.stage.show-page-2 .screen--1{
+  pointer-events: none;
+}
+.stage:not(.show-page-2) .screen--1{
+  pointer-events: auto;
+}
+.stage:not(.show-page-2) .screen--2{
+  pointer-events: none;
+}
+
+}
+
+
+
+.cta:active{
+  transform: translateY(1px);
+}
+/* Page 2 gets a different "scene" feel */
+.stage.show-page-2 ~ .pattern { /* if your pattern isn't sibling, ignore this line */ }
+
+.stage.show-page-2 .screen--2{
+  /* already handled by your show/hide rules */
+}
+
+/* A different look for Page 2 without changing Page 1 */
+.page2{
+  width: min(520px, 92vw);
+  background: rgba(255,255,255,0.72);
+  border: 1px solid rgba(0,0,0,0.08);
+  border-radius: 18px;
+  padding: 18px;
+  box-shadow: 0 14px 30px rgba(0,0,0,0.12);
+  backdrop-filter: blur(10px);
+
+  display: grid;
+  gap: 14px;
+}
+
+.page2-top{
+  display: grid;
+  gap: 6px;
+  place-items: center;
+  text-align: center;
+}
+
+.spark{
+  font-size: 26px;
+}
+
+.title2{
+  margin: 0;
+  font-size: clamp(22px, 3vw, 30px);
+  font-weight: 900;
+  color: #1b1b1b;
+}
+
+.subtitle2{
+  margin: 0;
+  font-size: 14px;
+  color: rgba(0,0,0,0.62);
+}
+
+.note{
+  min-height: 92px;
+  border-radius: 14px;
+  padding: 14px;
+  background: rgba(255,255,255,0.9);
+  border: 1px dashed rgba(0,0,0,0.16);
+  color: rgba(0,0,0,0.78);
+  font-size: clamp(16px, 2.3vw, 20px);
+  line-height: 1.35;
+
+  display: grid;
+  place-items: center;
+  text-align: center;
+
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 240ms ease, transform 240ms ease;
+}
+
+.note.is-changing{
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+.page2-actions{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+/* ---- LAYOUT FRAME (required for centering + no push-down) ---- */
+
+.card{
+  display: grid;
+  grid-template-rows: auto 1fr;
+}
+
+/* hero is the canvas */
+.hero{
+  position: relative;
+  overflow: hidden;
+
+  /* imagine this as "the screen height" */
+  min-height: 520px;
+  height: clamp(420px, 55vh, 620px);
+
+  display: grid;
+  place-items: center;
+}
+
+/* stage fills hero */
+.stage{
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* screens are layered and centered */
+.screen{
+  position: absolute;
+  inset: 0;
+
+  display: grid;
+  place-items: center;
+  padding: 28px;
+  text-align: center;
+  gap: 18px;
+}
+
+.cta:disabled{
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.linklike{
+  background: transparent;
+  border: none;
+  color: rgba(0,0,0,0.6);
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 8px 10px;
+}
+.linklike:active{ transform: translateY(1px); }
+
+.stage{
+  position: relative;
+  z-index: 1;
+}
+
+.pattern{
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+
+.pattern{
+  pointer-events: none;
+}
+
